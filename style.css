@@ -1,0 +1,14 @@
+.parent {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 500px;
+    height: 100px;
+    background-color: rgb(105, 105, 79);;
+    border-radius: 15px;
+}
