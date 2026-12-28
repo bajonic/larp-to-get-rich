@@ -1,18 +1,37 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My Clicker</title>
-    <link rel="stylesheet" href="easy.css">
-    <script src="script.js" defer></script>
+    <link href="https://fonts.googlepis.com/css2?family=Luckiest=Guy&display=swap">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLIKA</title>
+    <style>
+        body {
+            background-color: linear-gradient(45deg, yellow, gold, rgb(236, 209, 56));
+            text-align: center;
+        }
+        h1 {
+            
+        }
+    </style>
 </head>
-
 <body>
-
     <h1>Larp To Get Rich!</h1>
 
-    <p id="score">Score: 0</p>
+    <h2>Score: <span id="score">0</span></h2>
 
-    <button onclick="clicker()">LARP <br> COIN</button>
+    <button id="clickButton"> LARP <br> KOIN</button>
 
+    <script>
+        let score = 0;
+
+        const button = document.getElementById("clickButton");
+
+        button.addEventListener("click", function() {
+            score++;
+            document.getElementById("score").textContent = score;
+
+        });
+    </script>
 </body>
 </html>
