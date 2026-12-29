@@ -137,3 +137,28 @@ button:active {
 .item h3 {
     font-size:20px;
 }
+
+.item p {
+    font-weight: bold;
+}
+
+.item button{
+    width: 120px;
+    height: 50px;
+    border: none;
+    border-radius: 12px;
+    background: rgb(145, 145, 110);
+    color: black;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.item button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.item button:disabled:hover{
+    filter: none;
+}
