@@ -6,58 +6,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CLIKA</title>
     <link rel="stylesheet" href="easy.css">
-    <style>
-        body {
-            background: linear-gradient(45deg, yellow, gold, rgb(236, 209, 56));
-            text-align: center;
-        }
-        h1 {
-            font-family: 'Luckiest Guy',cursive;
-            font-size: 450%;
-            -webkit-text-stroke: 4px rgb(105, 105, 79);
-            color:rgb(105, 105, 79);
-        }
+      
        
     </style>
 </head>
 <body>
     <h1>Larp To Get Rich!</h1>
 
-    <h2>Score: <span id="score">0</span></h2>
+    <h2>Score: <span id="score">0</span> KOIN </h2>
+
+     <p>Click power: <span id="power">1</span></p>
+    <p>KOIN multiplier: x<span id="multiplier">1</span></p>
+    <p>Auto clicks per second: <span id="autoRate">0</span></p>
 
     <button id="clickButton"> LARP <br> KOIN</button>
 
-    <div class="shop" id="shopw">
-
-        <h2>Shop</h2>
+    <div id="openShop" class="shopTitle">
+        SHOP 🛒
+    </div>
 
         <div class="item">
             <span> 👆 </span>
             <h3>Auto Clicker</h3>
-            <p>50 Koin</p>
+            <p id="autoLevel">lvl: 0</p>
+            <p id="autoPrice">50 Koin</p>
             <button onclick="buyUpgrade('auto')">BUY</button>
             </div>
             
             <div class="item">
                 <span> 🪙 </span>
                 <h3>Double Koin</h3>
-                <p>100 Koin</p>
+                <p id="autoLevel">lvl: 0</p>
+                <p id="autoPrice">100 Koin</p>
                 <button onclick="buyUpgrade('double')">BUY</button>
             </div>
 
             <div class="item">
                 <span> 🖱️ </span>
                 <h3>Golden Cursor</h3>
-                <p>250 Koin</p>
+                <p>+2 Click Power</p>
+                <p>500 Koin</p>
                 <button onclick="buyUpgrade('cursor')">BUY</button>
             </div>
 
             <div class="item">
                 <span> ⭐ </span>
+                <h3>Larp Koin+</h3>
+                <p>+10 Click Power</p>
+                <p>1000 Koin</p>
             </div>
         </div>
     </div>
 
+    <script src="easy.js"></script>
     <script>
         let score = 0;
 
