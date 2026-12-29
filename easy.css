@@ -1,0 +1,33 @@
+button {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border: none;
+    background: rgb(105, 105, 79);
+    color: black;
+    font-size: 25px;
+    font-weight: bold;
+    cursor: pointer;
+
+    box-shadow: 0 10px 0 rgb(65, 65, 45),
+                0 15px 20px rgba(0,0,0,0.3);
+
+    transition: all 0.15s ease;
+}
+
+/* HOVER */
+button:hover {
+    transform: scale(1.08) rotate(-3deg);
+    filter: brightness(1.15);
+
+    box-shadow: 0 15px 0 rgb(65, 65, 45),
+                0 22px 25px rgba(0,0,0,0.35);
+}
+
+/* CLICK */
+button:active {
+    transform: scale(0.94) translateY(7px);
+
+    box-shadow: 0 3px 0 rgb(65, 65, 45),
+                0 5px 10px rgba(0,0,0,0.3);
+}

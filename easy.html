@@ -5,14 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CLIKA</title>
+    <link rel="stylesheet" href="easy.css">
     <style>
         body {
-            background-color: linear-gradient(45deg, yellow, gold, rgb(236, 209, 56));
+            background: linear-gradient(45deg, yellow, gold, rgb(236, 209, 56));
             text-align: center;
         }
         h1 {
-            
+            font-family: 'Luckiest Guy',cursive;
+            font-size: 450%;
+            -webkit-text-stroke: 4px rgb(105, 105, 79);
+            color:rgb(105, 105, 79);
         }
+       
     </style>
 </head>
 <body>
@@ -21,6 +26,37 @@
     <h2>Score: <span id="score">0</span></h2>
 
     <button id="clickButton"> LARP <br> KOIN</button>
+
+    <div class="shop" id="shopw">
+
+        <h2>Shop</h2>
+
+        <div class="item">
+            <span> 👆 </span>
+            <h3>Auto Clicker</h3>
+            <p>50 Koin</p>
+            <button onclick="buyUpgrade('auto')">BUY</button>
+            </div>
+            
+            <div class="item">
+                <span> 🪙 </span>
+                <h3>Double Koin</h3>
+                <p>100 Koin</p>
+                <button onclick="buyUpgrade('double')">BUY</button>
+            </div>
+
+            <div class="item">
+                <span> 🖱️ </span>
+                <h3>Golden Cursor</h3>
+                <p>250 Koin</p>
+                <button onclick="buyUpgrade('cursor')">BUY</button>
+            </div>
+
+            <div class="item">
+                <span> ⭐ </span>
+            </div>
+        </div>
+    </div>
 
     <script>
         let score = 0;
@@ -32,6 +68,7 @@
             document.getElementById("score").textContent = score;
 
         });
+         <div class="container"></div>
     </script>
 </body>
 </html>
