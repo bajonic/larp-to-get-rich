@@ -91,3 +91,24 @@ document.getAnimations("curosrBuy").addEventListener("click", function() {
     updateGame();
 });
 
+document.getElementById("megaBuy").addEventListener("click", function() {
+    if (megaOwned || score < 1000)return;
+
+    score -= 1000;
+    clickPower += 10;
+    megaOwned = true;
+
+    this.textContent = "OWNED";
+    this.disabled = true;
+
+    updateGame();
+});
+
+function updateGame () {
+    scoreDisplay.textContent = Math.floor(score);
+
+    document.getElementById("power").textContent = clickPower;
+    document.getElementById("multiplier").textContent = multiplier;
+
+    document.getElementById("autoRate")
+}
