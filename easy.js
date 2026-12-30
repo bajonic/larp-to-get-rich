@@ -49,4 +49,45 @@ document.getElementById("autoBuy").addEventListener("click", function() {
 
     score -= autopricel;
     autoLevel++;
-})
+
+    autoPrice = Math.cell(autoPrice * 1.5);
+
+    updateGame();
+});
+
+document.getElementById("doubleBuy").addEventListener("click", function() {
+    if(score < doublePrice) return;
+
+    score -= autoPrice;
+    autoLevel++;
+
+    autoPrice = Math.cell(autoPrice * 1.5);
+
+    updateGame();
+});
+
+document.getElementById("doubleBuy").addEventListener("click", function() {
+    if (score < doublePrice) return;
+
+    score -= doublePrice;
+    doubleLevel++;
+
+    multiplier *= 2;
+    double = Math.cell(doublePrice * 1.6);
+
+    updateGame();
+});
+
+document.getAnimations("curosrBuy").addEventListener("click", function() {
+    if(cursorOwned || score < 250) return;
+
+    score -= 250;
+    clickPower += 2;
+    cursorOwned = true;
+
+    this.textContent = "OWNED";
+    this.disabled = true;
+
+    updateGame();
+});
+
