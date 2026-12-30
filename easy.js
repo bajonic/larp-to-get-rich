@@ -2,35 +2,51 @@ let score = 0;
 let clickPower = 1;
 let multiplier = 1;
 
-const clickButton = document.getElementById("clickButton");
+let autoLevel = 0;
+let doubleLevel = 0;
 
-clickButton.addEventListener("click", function() {
-    score += clickPower * multiplier;
-    updateScore();
+let = autoprice = 50;
+let doublePrice = 100;
+
+let cursorOwned = false;
+let megaOwned = false;
+
+const scoreDisplay = document.getElementById('score');
+const clickButton = document.getElementById('clickButton');
+
+const shopOverlay = document.getElementById('shopOverlay');
+
+document.getElementById("openShop").addEventListener("click", () =>{
+    shopOverlay.classList.add("active")
 });
 
-function updateScore() {
-    document.getElementById("score").textContent = Math.floor(score);
+document.getElementById("closeShop").addEventListener("click", closeShop);
+
+function closeShop() {
+    shopOverlay.classList.remove("active");
+
 }
 
-const openShop = document.getElementById("openShop");
-const shopOverlay = document.getElementById("shopOverlay");
-const closeShop = document.getElementById("closeShop");
-
-openShop.addEventListener("click", function() {
-    shopOverlay.classList.add('active');
+shopOverlay.addEventListener("click", function(event) {
+if (event.target === shopOverlay) {
+    closeShop();
+   }
 });
 
-closeShop.addEventListener("click", function() {
-    shopOverlay.classList.remove("active");
-});
-
-shopOverlay.addEventListener("click", function(event){
-    if (event.target === shopOverlay) {
-        shopOverlay.classList.remove("active");
+document.addEventListener("keydown", function(event) {
+    if(event.key === "Escape" ) {
+        closeShop();
     }
 });
 
-document.addEventListener("keydown", function(event){
-    if ()
+clickButton.addEventListener("click", function() {
+    score += clickPower * multiplier;
+    updateGame();
+});
+
+document.getElementById("autoBuy").addEventListener("click", function() {
+    if (score < autoPrice) return;
+
+    score -= autopricel;
+    autoLevel++;
 })
