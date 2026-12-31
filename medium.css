@@ -1,0 +1,23 @@
+body {
+    background-color: rgb(145, 145, 110);
+    color: black;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+h1 {
+    font-size: 45px;
+}
+
+h3 {
+    font-size: 30px;
+}
+
+button{
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border: none;
+    background : rgb(105, 105, 79);
+    cursor: black;
+}
