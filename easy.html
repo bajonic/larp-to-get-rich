@@ -1,61 +1,63 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link href="https://fonts.googlepis.com/css2?family=Luckiest=Guy&display=swap">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CLIKA</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="easy.css">
-      
-       
-    </style>
 </head>
+
 <body>
+
     <h1>Larp To Get Rich!</h1>
 
-    <h2>Score: <span id="score">0</span> KOIN </h2>
+    <h2>Score: <span id="score">0</span> KOIN</h2>
 
-     <button id="clickButton"> LARP <br> KOIN</button>
+    <button id="clickButton">LARP <br> KOIN</button>
 
-     <p>Click power: <span id="power">1</span></p>
+    <p>Click power: <span id="power">1</span></p>
     <p>KOIN multiplier: x<span id="multiplier">1</span></p>
     <p>Auto clicks per second: <span id="autoRate">0</span></p>
 
-    <div id="openShop" class="shopTitle">
-        SHOP 🛒
-    </div>
+    <button id="openShop" class="shopTitle">SHOP 🛒</button>
 
-        <div class="item">
-            <span> 👆 </span>
-            <h3>Auto Clicker</h3>
-            <p id="autoLevel">lvl: 0</p>
-            <p id="autoPrice">50 Koin</p>
-            <button onclick="buyUpgrade('auto')">BUY</button>
-            </div>
-            
+    <div id="shopOverlay">
+        <div class="shop">
             <div class="item">
-                <span> 🪙 </span>
+                <span>👆</span>
+                <h3>Auto Clicker</h3>
+                <p id="autoLevel">Level: 0</p>
+                <p id="autoprice">50 KOIN</p>
+                <button id="autoBuy">BUY</button>
+            </div>
+
+            <div class="item">
+                <span>🪙</span>
                 <h3>Double Koin</h3>
-                <p id="autoLevel">lvl: 0</p>
-                <p id="autoPrice">100 Koin</p>
-                <button onclick="buyUpgrade('double')">BUY</button>
+                <p id="doubleLevel">Level: 0</p>
+                <p id="doublePrice">100 KOIN</p>
+                <button id="doubleBuy">BUY</button>
             </div>
 
             <div class="item">
-                <span> 🖱️ </span>
+                <span>🖱️</span>
                 <h3>Golden Cursor</h3>
                 <p>+2 Click Power</p>
-                <p>500 Koin</p>
-                <button onclick="buyUpgrade('cursor')">BUY</button>
+                <p>250 KOIN</p>
+                <button id="cursorBuy">BUY</button>
             </div>
 
             <div class="item">
-                <span> ⭐ </span>
+                <span>⭐</span>
                 <h3>Larp Koin+</h3>
                 <p>+10 Click Power</p>
-                <p>1000 Koin</p>
-                <button onclick="buyUpgrade('cursor')">BUY</button>
+                <p>1000 KOIN</p>
+                <button id="megaBuy">BUY</button>
             </div>
+
         </div>
     </div>
 

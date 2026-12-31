@@ -1,3 +1,4 @@
+
 let score = 0;
 let clickPower = 1;
 let multiplier = 1;
@@ -5,36 +6,40 @@ let multiplier = 1;
 let autoLevel = 0;
 let doubleLevel = 0;
 
-let = autoprice = 50;
+let autoPrice = 50;
 let doublePrice = 100;
 
 let cursorOwned = false;
 let megaOwned = false;
 
-const scoreDisplay = document.getElementById('score');
-const clickButton = document.getElementById('clickButton');
+const scoreDisplay = document.getElementById("score");
+const clickButton = document.getElementById("clickButton");
 
-const shopOverlay = document.getElementById('shopOverlay');
+const shopOverlay = document.getElementById("shopOverlay");
+const openShop = document.getElementById("openShop");
+const closeButton = document.getElementById("closeShop");
 
-document.getElementById("openShop").addEventListener("click", () =>{
-    shopOverlay.classList.add("active")
+openShop.addEventListener("click", () => {
+    shopOverlay.classList.add("active");
 });
-
-document.getElementById("closeShop").addEventListener("click", closeShop);
 
 function closeShop() {
     shopOverlay.classList.remove("active");
-
 }
 
+closeButton.onclick = function(event) {
+    event.stopPropagation();
+    shopOverlay.classList.remove("active");
+};
+
 shopOverlay.addEventListener("click", function(event) {
-if (event.target === shopOverlay) {
-    closeShop();
-   }
+    if (event.target === shopOverlay) {
+        closeShop();
+    }
 });
 
 document.addEventListener("keydown", function(event) {
-    if(event.key === "Escape" ) {
+    if (event.key === "Escape") {
         closeShop();
     }
 });
@@ -47,21 +52,10 @@ clickButton.addEventListener("click", function() {
 document.getElementById("autoBuy").addEventListener("click", function() {
     if (score < autoPrice) return;
 
-    score -= autopricel;
-    autoLevel++;
-
-    autoPrice = Math.cell(autoPrice * 1.5);
-
-    updateGame();
-});
-
-document.getElementById("doubleBuy").addEventListener("click", function() {
-    if(score < doublePrice) return;
-
     score -= autoPrice;
     autoLevel++;
 
-    autoPrice = Math.cell(autoPrice * 1.5);
+    autoPrice = Math.ceil(autoPrice * 1.5);
 
     updateGame();
 });
@@ -73,16 +67,18 @@ document.getElementById("doubleBuy").addEventListener("click", function() {
     doubleLevel++;
 
     multiplier *= 2;
-    double = Math.cell(doublePrice * 1.6);
+
+    doublePrice = Math.ceil(doublePrice * 1.6);
 
     updateGame();
 });
 
-document.getAnimations("curosrBuy").addEventListener("click", function() {
-    if(cursorOwned || score < 250) return;
+document.getElementById("cursorBuy").addEventListener("click", function() {
+    if (cursorOwned || score < 250) return;
 
     score -= 250;
     clickPower += 2;
+
     cursorOwned = true;
 
     this.textContent = "OWNED";
@@ -92,10 +88,11 @@ document.getAnimations("curosrBuy").addEventListener("click", function() {
 });
 
 document.getElementById("megaBuy").addEventListener("click", function() {
-    if (megaOwned || score < 1000)return;
+    if (megaOwned || score < 1000) return;
 
     score -= 1000;
     clickPower += 10;
+
     megaOwned = true;
 
     this.textContent = "OWNED";
@@ -104,11 +101,26 @@ document.getElementById("megaBuy").addEventListener("click", function() {
     updateGame();
 });
 
-function updateGame () {
+function updateGame() {
     scoreDisplay.textContent = Math.floor(score);
 
     document.getElementById("power").textContent = clickPower;
     document.getElementById("multiplier").textContent = multiplier;
 
-    document.getElementById("autoRate")
+    document.getElementById("autoRate").textContent = autoLevel * 2;
+
+    document.getElementById("autoLevel").textContent = "Level: " + autoLevel;
+
+    document.getElementById("autoprice").textContent = autoPrice + " KOIN";
+
+    document.getElementById("doubleLevel").textContent = "Level: " + doubleLevel;
+
+    document.getElementById("doublePrice").textContent = doublePrice + " KOIN";
 }
+
+setInterval(function() {
+    score += (autoLevel * 2 / 10) * multiplier;
+    updateGame();
+}, 100);
+
+updateGame();

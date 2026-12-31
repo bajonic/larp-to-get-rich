@@ -31,6 +31,14 @@ button{
     transition: all 0.15s ease;
 }
 
+#closeShop {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 9999;
+    pointer-events: auto;
+    cursor: pointer;
+}
 
 button:hover {
     transform: scale(1.08) rotate(-3deg);
@@ -86,6 +94,7 @@ button:active {
     opacity:1;
     visibility:visible;
     pointer-events: auto;
+    display: flex;
 }
 
 .shopPopup {
@@ -161,4 +170,28 @@ button:active {
 
 .item button:disabled:hover{
     filter: none;
+}
+
+.shop {
+    width: 90%;
+    max-width: 700px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    position: relative;
+}
+
+#closeShop {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 35px;
+    height: 35px;
+    border-radius: 5px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 10;
 }
