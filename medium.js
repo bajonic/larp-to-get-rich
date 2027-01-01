@@ -1,3 +1,4 @@
+(() => {
 let score = 0;
 let clickPower = 1;
 let multiplier = 1;
@@ -123,3 +124,4 @@ setInterval(function() {
 }, 100);
 
 updateGame();
+})();
