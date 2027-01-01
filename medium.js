@@ -59,4 +59,68 @@ document.getElementById("autoBuy").addEventListener("click", function () {
     upadateGame();
 });
 
-document.getElementById("doubleBuy").addEventListener
+document.getElementById("doubleBuy").addEventListener("click", function () {
+    if (score < doublePrice) return;
+
+    score -= doublePrice;
+    doubleLevel++;
+
+    multiplier *= 2;
+
+    doublePrice = Math.ceil(doublePrice * 1.8);
+
+    updateGame();
+});
+
+document.getElementById("cursorBuy").addEventListener("click", function() {
+    if (score < cursorPrice) return;
+
+   score -= cursorPrice; 750;
+   clickPower += 2;
+
+   cursorOwned = true;
+
+   this.textContent = "OWNED";
+   this.disable = true;
+
+    updateGame();
+});
+
+document.getElementById("megaBuy").addEventListener("click", function() {
+    if (score < megaPrice) return;
+
+    score -= 1000;
+    clickPower += 10;
+
+    megaOwned = true;
+
+    this.textContent = "OWNED";
+    this.disabled = true;
+
+
+    updateGame();
+});
+
+function updateGame() {
+    scoreDisplay.textContent = Math.floor(score);
+
+    document.getElementById("power").textContent = clickPower;
+    document.getElementById("multiplier").textContent = multiplier;
+
+    document.getElementById("autoRate").textContent = autoLevel * 2;
+
+    document.getElementById("autoLevel").textContent = "Level: " + autoLevel;
+
+    document.getElementById("autoprice").textContent = autoPrice + " KOIN";
+
+    document.getElementById("doubleLevel").textContent = "Level: " + doubleLevel;
+
+    document.getElementById("doublePrice").textContent = doublePrice + " KOIN";
+}
+
+setInterval(function() {
+    score += (autoLevel * 2 / 10) * multiplier;
+    updateGame();
+}, 100);
+
+updateGame();
