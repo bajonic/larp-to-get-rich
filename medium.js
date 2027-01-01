@@ -19,7 +19,7 @@ const openShop = document.getElementById("openShop");
 const closeButton = document.getElementById("closeShop");
 
 openShop.addEventListener("click", () => {
-    shopOverlay.classList.add("actifve");
+    shopOverlay.classList.add("active");
 });
 
 function closeShop() {
@@ -56,7 +56,7 @@ document.getElementById("autoBuy").addEventListener("click", function () {
 
     autoPrice = Math.ceil(autoPrice * 1.6);
 
-    upadateGame();
+    updateGame();
 });
 
 document.getElementById("doubleBuy").addEventListener("click", function () {
