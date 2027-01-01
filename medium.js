@@ -48,18 +48,18 @@ clickButton.addEventListener("click", function() {
     updateGame();
 });
 
-document.getElementById("autoBuy").addEventListener("click", function () {
+document.getElementById("autoBuy").addEventListener("click", function() {
     if (score < autoPrice) return;
 
     score -= autoPrice;
     autoLevel++;
 
-    autoPrice = Math.ceil(autoPrice * 1.6);
+    autoPrice = Math.ceil(autoPrice * 1.5);
 
     updateGame();
 });
 
-document.getElementById("doubleBuy").addEventListener("click", function () {
+document.getElementById("doubleBuy").addEventListener("click", function() {
     if (score < doublePrice) return;
 
     score -= doublePrice;
@@ -67,36 +67,35 @@ document.getElementById("doubleBuy").addEventListener("click", function () {
 
     multiplier *= 2;
 
-    doublePrice = Math.ceil(doublePrice * 1.8);
+    doublePrice = Math.ceil(doublePrice * 1.6);
 
     updateGame();
 });
 
 document.getElementById("cursorBuy").addEventListener("click", function() {
-    if (score < cursorPrice) return;
+    if (cursorOwned || score < 750) return;
 
-   score -= cursorPrice; 750;
-   clickPower += 2;
+    score -= 750;
+    clickPower += 2;
 
-   cursorOwned = true;
+    cursorOwned = true;
 
-   this.textContent = "OWNED";
-   this.disable = true;
+    this.textContent = "OWNED";
+    this.disabled = true;
 
     updateGame();
 });
 
 document.getElementById("megaBuy").addEventListener("click", function() {
-    if (score < megaPrice) return;
+    if (megaOwned || score < 5000) return;
 
-    score -= 1000;
+    score -= 5000;
     clickPower += 10;
 
     megaOwned = true;
 
     this.textContent = "OWNED";
     this.disabled = true;
-
 
     updateGame();
 });
